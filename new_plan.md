@@ -1,11 +1,18 @@
 # RM27 VIO scope and plan
 
+**Historical scope index; current entry updated 2026-11-26.** Use
+[SPEC](.agents/docs/SPEC.md), [DESIGN](.agents/docs/DESIGN.md) and
+[ROADMAP](.agents/docs/ROADMAP.md) for current requirements, ownership and status.
+OpenVINS is the mono+IMU baseline; SchurVINS is **USER_PAUSED** by the user's
+2026-11-24 decision. The older authorization, priorities and proposed next steps
+below describe their original tasks and do not resume research or M3C deployment.
+
 Updated 2026-10-13: the user requested VIO-only main and archival of the former
 SLAM line. The original mixed roadmap is retained on `legacy/slam` at74d44b0;
-this page is the active scope index, not a replacement of measured acceptance
+this page was the scope index for that task, not a replacement of measured acceptance
 thresholds or a declaration that planned gates passed.
 
-## Authorized SchurVINS / RK3576 candidate work
+## Historical authorization — SchurVINS / RK3576 candidate work
 
 SchurVINS with its included SVO2.0 frontend is the first RK3576 VIO candidate;
 OpenVINS remains the comparison baseline. The independent SchurVINS runtime
