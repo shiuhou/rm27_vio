@@ -6,14 +6,15 @@ remains the current mono+IMU baseline. A possible future downward-facing camera
 is unconfirmed and does not establish stereo suitability or resume this work.
 Prior source, failures and evidence below remain available for reference.
 
-SchurVINS is an authorized VIO candidate for RK3576; OpenVINS remains the
-comparison baseline. This work does not qualify a camera/IMU assembly, RK3576
+Before the pause, SchurVINS was an authorized VIO candidate for RK3576.
+OpenVINS is now the active mono+IMU baseline. The retained work does not qualify a camera/IMU assembly, RK3576
 runtime, estimator/controller integration or flight. The existing OpenVINS
 VIO-P repeatability and VIO-S0 evidence gates remain unchanged. Historical
 MicoAir/PX4 losses are retained evidence, not prerequisites for a new independent
 IMU chain.
 
-Current pre-hardware verdict is **PARTIAL**. Public-data stereo, OpenVINS
+The preserved pre-hardware verdict is **PARTIAL**, with further Schur work
+**USER_PAUSED**. Public-data stereo, OpenVINS
 comparison, ARM64 build/emulation and interface evidence have verified scopes
 below. Reliable continuous Schur mono tracking, complete required cohorts and
 operational health/recovery remain software acceptance gaps. RK3576 BSP/ABI,

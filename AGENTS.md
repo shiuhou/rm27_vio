@@ -47,10 +47,10 @@ choice. Detailed algorithms/hardware tasks are scheduled separately by the user.
 
 Component responsibility: Continuous camera–IMU state estimation, timing and calibration. OpenVINS remains the current implementation baseline; new RK3576 data qualification is pending. Historical MicoAir logging failures remain evidence, not a permanent dependency of a new independent IMU.
 
-The authorized cross-repo interface batch is synthetic/offline only, with no
-learning, firmware execution, hardware operations or Git publication. The root
-repository coordinates the single activity plan and derived report. Component
-contracts remain self-contained; the shared engineering method is unchanged.
+The original cross-repo interface batch was synthetic/offline only; that scope
+still describes `interface_worker.py`. Later tasks have separate recorded-input
+and publication evidence in ROADMAP. Current user authorization determines the
+task; a historical batch does not prevent later explicitly authorized work.
 
 - Main is for Camera + IMU VIO only. OpenVINS is the current baseline.
   SchurVINS is USER_PAUSED by the user as of 2026-11-24: preserve its source,
@@ -69,7 +69,8 @@ contracts remain self-contained; the shared engineering method is unchanged.
   Do not relax the >=200Hz/1cm, completeness, clock or observation-model gates.
 - Repository cleanup never authorizes a capture, calibration, firmware change,
   EKF integration, arming/flight or execution of a dated hardware coordinator.
-  Read the current HANDOFF and specific experiment boundary first.
+  Read current SPEC/DESIGN/ROADMAP and the specific experiment boundary first;
+  HANDOFF.md preserves historical evidence, not current task authorization.
 - Preserve unrelated dirty/untracked work. Commit/push or Vault ingestion needs
   an explicit user request; local branch archival is not GitHub publication.
 

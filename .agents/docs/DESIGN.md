@@ -1,5 +1,8 @@
 # RM27 VIO — DESIGN
 
+目前啟用的估測基線為 OpenVINS。SchurVINS 是 **USER_PAUSED** 的獨立研究來源；
+下述比較與 Schur 板端候選工具保留既有結構，不接到 OpenVINS runner 或當前排程。
+
 [localization schema](../../rm27/perception/vision/localization/schema.py)
 保留估計器輸出的時間、座標、尺度與不確定性。
 沿用 [OpenVINS 工具](../../tools/openvins/README.md) 及

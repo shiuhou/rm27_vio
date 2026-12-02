@@ -9,11 +9,12 @@ git clone --branch main https://github.com/shiuhou/rm27_vio.git
 Use a feature branch and open pull requests against `main`.
 This branch includes recording/replay, native wrapper source, lock/patch and tests.
 The combined Onboard checkout is `shiuhou/rm27_drones` on `main`.
-The `codex/vision-team-review` branch remains the original review checkpoint.
-Main merges that delivery with the earlier historical research history;
-M3C procedures and Schur headless sources retained from that history are
-reference material, and SchurVINS remains `USER_PAUSED`. The published source
-does not qualify live sensors, native RK3576 execution or valid flight outputs.
+The November 26 publication merged review `52d6167` with historical main into
+`d78e3abbd4def68b501632778c6c666e95398a9b`; `codex/vision-team-review` retains
+the original review snapshot. The local research checkout can remain on its
+earlier branch with unpublished changes; check HEAD and the working tree before
+attributing results. Published source does not qualify live sensors, valid
+flight outputs or final RK3576 hardware.
 
 ## PDF-aligned current scope (2026-10-30)
 
@@ -36,10 +37,10 @@ choice. Detailed algorithms/hardware tasks are scheduled separately by the user.
 
 Component responsibility: Continuous camera–IMU state estimation, timing and calibration. OpenVINS remains the current implementation baseline; new RK3576 data qualification is pending. Historical MicoAir logging failures remain evidence, not a permanent dependency of a new independent IMU.
 
-The authorized cross-repo interface batch is synthetic/offline only, with no
-learning, firmware execution, hardware operations or Git publication. The root
-repository coordinates the single activity plan and derived report. Component
-contracts remain self-contained; the shared engineering method is unchanged.
+The original cross-repo interface batch was synthetic/offline only. Its JSONL
+endpoint below retains that scope. Later recorded-input replay and source
+publication have separate evidence in the [milestones](.agents/docs/ROADMAP.md);
+the root repository coordinates cross-component integration.
 
 Integration source when in the parent checkout: [../../docs/INTEGRATION.md](../../docs/INTEGRATION.md). The local `interface_worker.py` is a JSONL test endpoint; it does not qualify the underlying estimator/controller.
 
@@ -62,14 +63,15 @@ worker neither runs OpenVINS nor fills missing sensor evidence. Python stdlib on
 Native contract: `rm27/perception/vision/localization/schema.py`.
 
 
-`main` is exclusively for Camera + IMU visual-inertial odometry research.
+Current development is exclusively for Camera + IMU visual-inertial odometry research.
 OpenVINS is the current mono + IMU baseline. SchurVINS (its included SVO2.0
 frontend) is paused; its independent experimental entry and failures are retained.
 See [SchurVINS integration](.agents/docs/SCHURVINS_INTEGRATION.md) and
 [reproduction tools](tools/schurvins/README.md). Legacy monocular SLAM launchers,
 stella_vslam / ORB-SLAM3 experiments, VSL roadmaps and their tests are archived
 on `legacy/slam` at `74d44b09c65e2a839b74d834756f0d178207d679`.
-They are not supported by the main-branch runner.
+Historical files retained by the main merge do not enable these backends in the
+current runner.
 
 ## Review the current source with teammates
 
@@ -90,7 +92,7 @@ For a source review, retain `rm27/`, `tools/`, `tests/` (including fixtures),
 `interface_worker.py`, `requirements.txt`, README/AGENTS and `.agents/docs/`.
 Keep source documents and notices with their code. Some OpenVINS tests reuse
 sensor transport helpers in `tools/schurvins/` and sibling test fixtures;
-including them does not resume that paused estimator. Main includes
+including them does not resume that paused estimator. This review branch includes
 `recording.py`, `recording_replay.py`, their tests and the native wrapper source;
 these files are available from its committed tree.
 
