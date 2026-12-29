@@ -1,5 +1,24 @@
 # RM27 VIO — DESIGN
 
+## 現行離線工具 · OpenVINS 錄製資料回放
+
+沿 [prepare_recording](../../tools/openvins/recording.py) 和 [replay_recording](../../tools/openvins/recording_replay.py) 追蹤一次回放。圖中展示正常路徑和「只整理輸入」的分支。
+
+```mermaid
+flowchart TD
+    A["錄製的相機與 IMU、標定及配置"] --> B["準備資料集並核對輸入清單"]
+    B --> C{"prepare_only？"}
+    C -->|是| N["PREPARED_NOT_RUN"]
+    C -->|否| D["核對執行檔和建置身分"]
+    D --> E["在本機或 Docker 執行 OpenVINS"]
+    E --> F["檢查退出狀態並複核輸入及程式雜湊"]
+    F --> G["diagnose 分析輸出"]
+    N --> H["report.json"]
+    G --> H
+```
+
+檢查失敗需查報告的錯誤與原始日誌。僅備妥資料時沒有估計輸出。即使回放完成，位置精度和真實曝光至輸出的延遲仍須另驗。
+
 目前啟用的估測基線為 OpenVINS。SchurVINS 是 **USER_PAUSED** 的獨立研究來源；
 下述比較與 Schur 板端候選工具保留既有結構，不接到 OpenVINS runner 或當前排程。
 
