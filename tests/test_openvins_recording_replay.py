@@ -392,8 +392,18 @@ def test_capture_drains_log_after_storage_cap_and_keeps_exit_code(tmp_path, monk
 def _live(pid):
     try:
         return Path(f'/proc/{pid}/stat').read_text().split()[2] not in ('Z', 'X')
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
+        # Linux can reap the process between opening /proc/<pid>/stat and reading it.
         return False
+
+
+def test_live_handles_exit_during_proc_read(monkeypatch):
+    def reaped(path):
+        raise ProcessLookupError(path)
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, 'read_text', reaped)
+        assert not _live(os.getpid())
+    assert _live(os.getpid())
 
 
 def _wait_dead(pid):
